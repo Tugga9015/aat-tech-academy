@@ -1,0 +1,246 @@
+/* =========================================
+   AAT TECH ACADEMY - GLOBAL STYLES
+========================================= */
+
+:root {
+  /* Public website and default light colours */
+  --color-background: #dce5ef;
+  --color-secondary: #c4d2e2;
+  --color-surface: #f1f3f2;
+  --color-primary: #24466b;
+  --color-text: #172b43;
+  --color-muted: #526477;
+
+  /* Typography */
+  --font-heading: "Manrope", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+/* =========================================
+   STUDENT PLATFORM - LIGHT THEME
+========================================= */
+
+.student-platform {
+  --student-background: #dce5ef;
+  --student-secondary: #c4d2e2;
+  --student-surface: #f1f3f2;
+  --student-primary: #24466b;
+  --student-text: #172b43;
+  --student-muted: #526477;
+
+  --student-card-gradient: linear-gradient(
+    110deg,
+    #ffffff 0%,
+    #f1f3f2 65%,
+    #dce5ef 100%
+  );
+
+  --student-border: rgba(255, 255, 255, 0.8);
+  --student-shadow: 0 8px 26px rgba(36, 70, 107, 0.07);
+
+  background-color: var(--student-background);
+  color: var(--student-text);
+  min-height: 100vh;
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
+}
+
+/* =========================================
+   STUDENT PLATFORM - DARK THEME
+========================================= */
+
+html[data-aat-student-theme="dark"] .student-platform {
+  --student-background: #101a2b;
+  --student-secondary: #1d2d43;
+  --student-surface: #19283b;
+  --student-primary: #8bb8ed;
+  --student-text: #e6edf6;
+  --student-muted: #a7b6c9;
+
+  --student-card-gradient: linear-gradient(
+    110deg,
+    #19283b 0%,
+    #1b2c43 65%,
+    #294361 100%
+  );
+
+  --student-border: rgba(164, 190, 220, 0.13);
+  --student-shadow: 0 8px 26px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================================
+   STUDENT CARD GRADIENT UTILITY
+========================================= */
+
+.student-card-gradient {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--student-card-gradient);
+}
+
+.student-card-gradient > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================
+   BASE STYLES
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #dce5ef;
+  color: #172b43;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   STUDENT DASHBOARD - THEME ADAPTATION
+========================================= */
+
+.student-platform {
+  background: var(--student-background) !important;
+  color: var(--student-text);
+}
+
+/* Main text */
+html[data-aat-student-theme="dark"] .student-platform [class*="text-[#172B43]"] {
+  color: var(--student-text) !important;
+}
+
+html[data-aat-student-theme="dark"] .student-platform [class*="text-[#526477]"] {
+  color: var(--student-muted) !important;
+}
+
+html[data-aat-student-theme="dark"] .student-platform [class*="text-[#24466B]"] {
+  color: var(--student-primary) !important;
+}
+
+/* Dashboard cards */
+html[data-aat-student-theme="dark"] .student-platform .group[class*="rounded-["] {
+  background: linear-gradient(
+    105deg,
+    #19283b 0%,
+    #1d3048 68%,
+    #294361 100%
+  ) !important;
+  border-color: rgba(164, 190, 220, 0.14) !important;
+}
+
+/* Card surfaces */
+html[data-aat-student-theme="dark"] .student-platform [class*="bg-white"] {
+  background-color: #1d2d43 !important;
+}
+
+html[data-aat-student-theme="dark"] .student-platform [class*="border-white"] {
+  border-color: rgba(164, 190, 220, 0.15) !important;
+}
+
+/* Pale Backgrounds */
+html[data-aat-student-theme="dark"] .student-platform [class*="bg-[#DCE5EF]"],
+html[data-aat-student-theme="dark"] .student-platform [class*="bg-[#C4D2E2]"],
+html[data-aat-student-theme="dark"] .student-platform [class*="bg-[#F1F3F2]"] {
+  background-color: #243850 !important;
+}
+
+/* Subtle borders and dividers */
+html[data-aat-student-theme="dark"] .student-platform [class*="border-[#C4D2E2]"],
+html[data-aat-student-theme="dark"] .student-platform [class*="divide-[#C4D2E2]"] {
+  border-color: #34475e !important;
+}
+
+/* Bottom navigation */
+html[data-aat-student-theme="dark"] .student-platform nav[aria-label="Student navigation"] {
+  background: rgba(20, 34, 52, 0.78) !important;
+  border-color: rgba(164, 190, 220, 0.2) !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3) !important;
+}
+
+html[data-aat-student-theme="dark"] .student-platform nav[aria-label="Student navigation"] > div > div:first-child {
+  background: rgba(91, 129, 171, 0.3) !important;
+  border-color: rgba(164, 190, 220, 0.2) !important;
+}
+
+/* Form controls */
+html[data-aat-student-theme="dark"] .student-platform select {
+  background-color: #1d2d43 !important;
+  color: #e6edf6 !important;
+  border-color: #34475e !important;
+}
+
+html[data-aat-student-theme="dark"] .student-platform option {
+  background: #19283b;
+  color: #e6edf6;
+}
+
+/* Achievement modal */
+html[data-aat-student-theme="dark"] .student-platform [role="dialog"] {
+  background: #19283b !important;
+  border-color: #34475e !important;
+}
+
+/* Smooth theme transitions */
+.student-platform,
+.student-platform section,
+.student-platform nav,
+.student-platform a,
+.student-platform button {
+  transition:
+    background-color 250ms ease,
+    border-color 250ms ease,
+    color 250ms ease,
+    box-shadow 250ms ease;
+}
